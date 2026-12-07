@@ -48,6 +48,10 @@
     <script type="module">
       import { platformOf, view } from '/auth/link.js';
 
+      // A second email's link can open in this same tab. Only the part after
+      // the # differs, so the browser would leave the first link on show.
+      addEventListener('hashchange', () => location.reload());
+
       const v = view(location.href, platformOf(navigator.userAgent));
       // A session handed back by Supabase is never kept or sent anywhere.
       if (v.scrub) history.replaceState(null, '', location.pathname);
