@@ -233,10 +233,11 @@
         again.
       </p>
       <p>
-        Once a week we make a backup of accounts, records and photos, so a fault can’t lose them. It
-        is kept on our own encrypted computer, used for nothing else, and deleted after 30 days. So
-        after you delete your account, a copy can remain in a backup for up to 30 days, and then it
-        is gone.
+        Our provider Supabase makes a daily backup of the database, which holds accounts and
+        records, so a fault can’t lose them. Each backup is kept for seven days, used for nothing
+        else, and then deleted. So after you delete your account, a copy of your account and records
+        can remain in a backup for up to seven days, and then it is gone. Photos are not in those
+        backups: a deleted photo is gone straight away.
       </p>
       <p>
         Crash reports are kept by Sentry for up to 30 days on our current plan, then deleted. They are not tied to your
