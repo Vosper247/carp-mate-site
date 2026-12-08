@@ -24,15 +24,22 @@ test('there are terms of use, and they refer to Google’s', () => {
   assert.match(terms, /Google Maps\/Google Earth Additional Terms of Service/);
   assert.match(terms, /policies\.google\.com\/privacy/);
   assert.match(terms, /Open-Meteo\.com/);
-  for (const p of ['index.html', 'privacy/index.html', 'support/index.html', 'delete-account/index.html']) {
+  for (const p of ['index.html', 'privacy/index.html', 'support/index.html', 'delete-account/index.html', 'auth/index.html']) {
     assert.match(page(p), /href="\/terms\/"/);
   }
 });
 
-test('the home page says nothing that launch would make untrue', () => {
-  const home = page('index.html');
-  assert.doesNotMatch(home, /isn’t in the App Store|in testing/);
-  assert.match(home, /Carp Mate is made for iPhone and Android\./);
+// The owner's edits on approval (8 December 2026).
+test('the approved edits are in', () => {
+  const privacy = page('privacy/index.html');
+  const terms = page('terms/index.html');
+  assert.doesNotMatch(privacy, /only you can/i);
+  assert.equal(privacy.match(/no other user can read or change/g).length, 2);
+  assert.match(privacy, /<h2>If you email us<\/h2>/);
+  assert.match(privacy, /if you email us, your email address and message<\/td>/);
+  assert.match(privacy, /We make no automated decisions about you\./);
+  assert.match(terms, /Carp Mate is free at present, with no adverts\./);
+  for (const p of [privacy, terms]) assert.doesNotMatch(p, /not legal advice/);
 });
 
 // Both pages carry a placeholder until the owner publishes them. This fails on
