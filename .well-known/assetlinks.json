@@ -1,0 +1,13 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.carpmateapp.app",
+      "sha256_cert_fingerprints": [
+        "E0:9C:B0:B2:5E:AD:CB:8E:6F:D3:5D:40:D4:56:9B:C1:26:B3:D5:D3:9E:26:9A:D2:0D:C0:4A:1B:A0:25:44:B3",
+        "E4:39:D0:E7:4C:08:F5:99:9C:B3:F9:99:4A:2F:D6:5B:9C:76:B8:46:6E:C2:BE:F1:05:DE:45:53:79:B5:68:B1"
+      ]
+    }
+  }
+]
