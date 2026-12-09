@@ -22,7 +22,7 @@
 
     <main class="wrap">
       <h1>Privacy policy</h1>
-      <p class="meta">Effective 7 December 2026</p>
+      <p class="meta">Effective 9 December 2026</p>
 
       <p>
         This policy covers the Carp Mate app for iPhone and Android. It says what the app keeps,
@@ -33,9 +33,9 @@
       <div class="card">
         <h2 style="margin-top: 0">The short version</h2>
         <ul>
-          <li>Your account holds your email address, your password (stored scrambled) or your Google or Apple sign-in, and your fishing records and photos. It is kept in the EU (Ireland), and only you can read it.</li>
+          <li>Your account holds your email address, your password (stored scrambled) or your Google or Apple sign-in, and your fishing records and photos. It is kept in the EU (Ireland), and no other user can read or change it.</li>
           <li>Your phone’s location is used to show conditions where you are. It goes to the weather service, your phone’s place-name service and Google Maps, and into your account only when you start a session or save a water, peg or spot.</li>
-          <li>No adverts, no analytics or tracking, no selling or sharing of your data, and none of it is used to train AI models.</li>
+          <li>No adverts, no tracking, no analytics of our own, no selling of your data, and none of it is used to train AI models.</li>
           <li>If the app crashes, a short report with nothing about you in it goes to Sentry, in the EU (Germany), so the fault can be fixed.</li>
           <li>Export my data and Delete account, both in the app’s Settings, give you a copy of everything or remove it all.</li>
         </ul>
@@ -55,8 +55,8 @@
       <p>
         To use Carp Mate you create an account with an email address and a password. Accounts are
         run by our provider Supabase. Your password is stored only in scrambled (hashed) form, so
-        nobody, including us, can read it back. Supabase sends the email that confirms your address
-        and, if you ask for one, the password-reset email. While you are signed in, your account also
+        nobody, including us, can read it back. The email that confirms your address and, if you ask for one, the password-reset email
+        are sent for us by Resend, an email service, which receives your email address to do so. While you are signed in, your account also
         has an internal id, a random code that ties your records to you. A sign-in token
         is kept on your phone so you stay signed in.
       </p>
@@ -80,7 +80,7 @@
         <li><strong>Photos:</strong> the photos you add to catches and spots.</li>
       </ul>
       <p>
-        Before a photo is kept, the app removes the details the camera stored in the photo file:
+        Before a photo is kept, the app makes it smaller and removes the details the camera stored in the photo file:
         where and when it was taken, and the phone it was taken on. This happens on iPhone and
         Android alike, before the photo is saved on your phone or sent to your account. Only what
         is needed to show the picture the right way up is kept. Location data is removed from all photos: any added with an earlier version of the app are
@@ -89,8 +89,7 @@
       </p>
       <p>
         Everything is stored with Supabase in its EU region (Ireland). Every record and photo is tied
-        to your account and the database refuses anyone else: only you can read or change them. A
-        copy is also kept on your phone so the app works without signal.
+        to your account, and no other user can read or change them. A copy is also kept on your phone so the app works without signal.
       </p>
 
       <h2>Your location</h2>
@@ -158,13 +157,20 @@
         choose back into the app and your account.
       </p>
 
+      <h2>If you email us</h2>
+      <p>
+        If you email us, we keep your email address and your message for as long as needed to deal
+        with it. Our support mailbox is forwarded to, and held in, Google mail.
+      </p>
+
       <h2>What we don’t do</h2>
       <ul>
         <li>No adverts.</li>
-        <li>No analytics or tracking tools: the app contains none. Crash reports are described above, and say nothing about you.</li>
+        <li>No tracking, and no analytics tools of our own. Crash reports are described above, and say nothing about you. The Google map and the Google sign-in button are Google’s own components built into the app; they collect some details about the device and how they are used, under <a href="https://policies.google.com/privacy">Google’s privacy policy</a>.</li>
         <li>We don’t sell your data or share it with anyone beyond the services named here, and only for what is described here.</li>
         <li>We don’t use your data to train AI models, and don’t let others do so.</li>
         <li>We don’t look through your records. The only reason we would access an account is if you ask us to help with it.</li>
+        <li>We make no automated decisions about you.</li>
       </ul>
 
       <h2 id="who-else">Who else handles your data</h2>
@@ -180,6 +186,11 @@
               <td>Keeping your account and syncing it between phones</td>
             </tr>
             <tr>
+              <td><a href="https://resend.com/legal/privacy-policy">Resend</a></td>
+              <td>Your email address, and the confirmation or password-reset email we send you (sent from the EU, Ireland)</td>
+              <td>Sending the account emails</td>
+            </tr>
+            <tr>
               <td><a href="https://open-meteo.com/en/terms">Open-Meteo</a></td>
               <td>Positions, and place names you search for</td>
               <td>Weather, forecasts and place search</td>
@@ -191,8 +202,8 @@
             </tr>
             <tr>
               <td><a href="https://policies.google.com/privacy">Google</a></td>
-              <td>Map areas, water searches and pin positions; on Android, positions for place names and speech for dictation; if you sign in with Google, your sign-in</td>
-              <td>Maps, finding waters, place names, dictation, signing in</td>
+              <td>Map areas, water searches and pin positions, with details of the device and of how the map is used; on Android, positions for place names and speech for dictation; if you sign in with Google, your sign-in; if you email us, your email address and message</td>
+              <td>Maps, finding waters, place names, dictation, signing in, our support mailbox</td>
             </tr>
             <tr>
               <td><a href="https://www.apple.com/legal/privacy/">Apple</a></td>
@@ -204,8 +215,8 @@
       </div>
       <p>
         Like any internet service, each of these also sees your phone’s internet (IP) address when the
-        app contacts it, and keeps its own records of that under its own policy. Google, Apple and
-        Open-Meteo may handle data outside the EU and the UK; they do so under their own safeguards
+        app contacts it, and keeps its own records of that under its own policy. Google, Apple,
+        Open-Meteo and Resend may handle data outside the EU and the UK; they do so under their own safeguards
         for international transfers. Supabase and Sentry keep your data in the EU, which UK law
         recognises as giving adequate protection.
       </p>
@@ -228,10 +239,11 @@
         again.
       </p>
       <p>
-        Once a week we make a backup of accounts, records and photos, so a fault can’t lose them. It
-        is kept on our own encrypted computer, used for nothing else, and deleted after 30 days. So
-        after you delete your account, a copy can remain in a backup for up to 30 days, and then it
-        is gone.
+        Our provider Supabase makes a daily backup of the database, which holds accounts and
+        records, so a fault can’t lose them. Each backup is kept for seven days, used for nothing
+        else, and then deleted. So after you delete your account, a copy of your account and records
+        can remain in a backup for up to seven days, and then it is gone. Photos are not in those
+        backups: a deleted photo is gone straight away.
       </p>
       <p>
         Crash reports are kept by Sentry for up to 30 days on our current plan, then deleted. They are not tied to your
@@ -273,16 +285,11 @@
         If what the app does with your data changes, this page will change first, with a new
         effective date at the top.
       </p>
-
-      <p class="note">
-        This policy was written from what the app does, and reviewed and approved by its owner,
-        Joseph Vose. It is not legal advice.
-      </p>
     </main>
 
     <footer class="site">
       <div class="wrap">
-        <a href="/">Home</a> · <a href="/support/">Support</a> ·
+        <a href="/">Home</a> · <a href="/support/">Support</a> · <a href="/terms/">Terms</a> ·
         <a href="mailto:support@carpmateapp.com">support@carpmateapp.com</a>
       </div>
     </footer>
