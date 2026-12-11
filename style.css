@@ -207,6 +207,23 @@ li {
   color: var(--muted);
 }
 
+/* Apple's badge rules: official artwork unchanged, at least 40px tall on
+   screen, clear space of a quarter of its height on every side. */
+.store-badge {
+  display: inline-block;
+  margin: 12px 0;
+  line-height: 0;
+}
+.store-badge img {
+  height: 48px;
+  width: auto;
+}
+
+footer.site .credits {
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+
 footer.site {
   margin: 48px 0 32px;
   padding-top: 16px;
