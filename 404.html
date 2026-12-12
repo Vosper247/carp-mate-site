@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Page not found · Carp Mate</title>
+    <meta name="description" content="Carp Mate" />
+    <link rel="icon" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.png" alt="" />Carp Mate</a>
+        <nav>
+          <a href="/support/">Support</a>
+          <a href="/privacy/">Privacy</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div id="invite" hidden>
+        <h1>You’ve been invited to be mates</h1>
+        <p class="lead">Someone sent you a Carp Mate invite. Open it in the app to send them a mate request.</p>
+        <div class="card">
+          <p style="margin:0 0 8px">Your invite code: <strong id="code"></strong></p>
+          <p style="margin:0">In Carp Mate 1.2 or later: Mates → Add a mate → Enter a code. The code works once, for 7 days.</p>
+        </div>
+        <p><a href="https://apps.apple.com/app/id6833509165">Get Carp Mate on the App Store</a></p>
+      </div>
+      <div id="missing">
+        <h1>Page not found</h1>
+        <p class="lead">There’s nothing at this address. <a href="/">Go to the home page</a>.</p>
+      </div>
+      <script>
+        // carpmateapp.com/m/<code>: an invite opened without the app. Show the code; never look anything up.
+        (function () {
+          var m = /^\/m\/([A-HJ-NP-Za-hj-np-z2-9-]{8,9})\/?$/.exec(location.pathname);
+          if (!m) return;
+          var c = m[1].replace(/-/g, '').toUpperCase();
+          if (!/^[A-HJ-NP-Z2-9]{8}$/.test(c)) return;
+          document.getElementById('code').textContent = c.slice(0, 4) + '-' + c.slice(4);
+          document.getElementById('invite').hidden = false;
+          document.getElementById('missing').hidden = true;
+          document.title = 'Mate invite · Carp Mate';
+        })();
+      </script>
+    </main>
+
+    <footer class="site">
+      <div class="wrap">
+        <a href="/">Home</a> · <a href="/privacy/">Privacy policy</a> · <a href="/terms/">Terms</a> ·
+        <a href="mailto:support@carpmateapp.com">support@carpmateapp.com</a>
+      </div>
+    </footer>
+  </body>
+</html>
