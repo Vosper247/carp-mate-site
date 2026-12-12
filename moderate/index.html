@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en-GB" class="framed">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src https://*.supabase.co; base-uri 'none'; form-action 'none'" />
+    <title>Report · Carp Mate</title>
+    <link rel="icon" href="/favicon.png" />
+    <link rel="stylesheet" href="/style.css" />
+    <style>
+      html.framed body { display: none; }
+      #report { overflow-wrap: anywhere; }
+      /* Small enough that the confirm button shows without scrolling on a phone. */
+      #report img { display: block; max-width: 100%; max-height: 22vh; object-fit: contain; border-radius: 12px; margin-top: 12px; }
+      #confirm {
+        font: inherit; font-weight: 700; font-size: 18px; border: 0; cursor: pointer;
+        padding: 14px 24px; border-radius: 999px; background: var(--accent); color: var(--ground); margin: 20px 0 8px;
+      }
+      #confirm.danger { background: #b4552d; color: #fff; }
+      #confirm:disabled { opacity: 0.6; cursor: default; }
+    </style>
+    <script type="module" src="/moderate/page.js"></script>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href="/"><img src="/favicon.png" alt="" />Carp Mate</a>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <h1 id="title">Report</h1>
+      <p class="lead" id="lead">This page needs JavaScript.</p>
+      <div class="card" id="report" hidden>
+        <p><strong id="what"></strong><br /><span id="reason"></span><br /><span id="note"></span><br /><span class="meta" id="who"></span></p>
+        <p id="text"></p>
+        <img id="photo" alt="The reported photo" hidden />
+      </div>
+      <button type="button" id="confirm" hidden></button>
+      <p class="meta">For Carp Mate support only. The links in a report email work once and last 14 days.</p>
+    </main>
+  </body>
+</html>
