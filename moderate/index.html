@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="/style.css" />
     <style>
       html.framed body { display: none; }
+      /* The page's own rules must never show something marked hidden (no broken-image box without a photo). */
+      [hidden] { display: none !important; }
       #report { overflow-wrap: anywhere; }
       /* Small enough that the confirm button shows without scrolling on a phone. */
       #report img { display: block; max-width: 100%; max-height: 22vh; object-fit: contain; border-radius: 12px; margin-top: 12px; }
@@ -36,6 +38,7 @@
       <div class="card" id="report" hidden>
         <p><strong id="what"></strong><br /><span id="reason"></span><br /><span id="note"></span><br /><span class="meta" id="who"></span></p>
         <p id="text"></p>
+        <p class="meta" id="edited" hidden>Changed by its author after it was reported. This is how it looks now.</p>
         <img id="photo" alt="The reported photo" hidden />
       </div>
       <button type="button" id="confirm" hidden></button>

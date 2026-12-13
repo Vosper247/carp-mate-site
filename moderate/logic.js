@@ -6,7 +6,8 @@
 // Referer header, and the page removes it from the address bar at once. The
 // page then asks the project's social-moderate function, by POST, what the
 // report is ("show", which changes nothing) and, on the one button, to act
-// ("act", once). Only the two Carp Mate projects can be asked.
+// ("act", once). Only the two Carp Mate projects can be asked. The link may
+// stay in the browser's own history until it is used or expires.
 
 /** The live project, and the development one (for testing the dev app's reports). */
 export const PROJECTS = ['spnsjzjfqbxhqfggctfy', 'abvzhqqgmfmttnttwwcc'];
@@ -50,6 +51,8 @@ export function view(answer) {
     who: `Reported by ${String(answer.reporter)} · ${n} open report${n === 1 ? '' : 's'}`,
     text: answer.text ? String(answer.text) : 'The content has already been deleted.',
     photo: typeof answer.photo === 'string' && answer.photo.startsWith('data:image/jpeg;base64,') ? answer.photo : null,
+    // Content is shown as it is now; say so if its author changed it after the report.
+    edited: answer.edited_since === true,
     button: String(answer.button),
     danger: answer.action !== 'leave',
   };

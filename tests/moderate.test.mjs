@@ -38,6 +38,8 @@ test('shows the report, one confirm button, and what happened', () => {
   assert.equal(view({ state: 'open', action: 'leave', button: 'Leave it up', reports: 1 }).danger, false);
   assert.equal(view({ state: 'open', button: 'x', photo: 'javascript:alert(1)' }).photo, null, 'only an inline JPEG');
   assert.equal(view({ state: 'done', message: 'Hidden for everyone.' }).lead, 'Hidden for everyone.');
+  assert.equal(view({ state: 'open', button: 'x', edited_since: true }).edited, true, 'says when the author changed it after the report');
+  assert.equal(view({ state: 'open', button: 'x' }).edited, false);
   assert.match(view({ state: 'used' }).title, /used or expired/);
   assert.match(view(null).title, /not valid/);
   assert.match(view({ state: 'offline' }).title, /Not available/);
@@ -55,4 +57,6 @@ test('the page: nothing inline runs, it puts data in as text only, and it hides 
   assert.match(page, /history\.replaceState\(null, '', location\.pathname\)/);
   assert.doesNotMatch(page, /innerHTML|outerHTML|insertAdjacentHTML|document\.write/);
   assert.match(page, /\{ once: true \}/, 'the button acts once');
+  assert.match(html, /\[hidden\] \{ display: none !important; \}/, 'nothing hidden shows, so no broken-image box without a photo');
+  assert.doesNotMatch(page, /leaves? the browser history/, 'never claims the link leaves the browser history');
 });

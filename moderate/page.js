@@ -9,7 +9,9 @@ const $ = (id) => document.getElementById(id);
 if (window.top === window.self) {
   document.documentElement.classList.remove('framed');
   const link = parseLink(location.hash);
-  // The token leaves the address bar and the browser history at once.
+  // The token leaves the address bar and this tab's back list at once. The
+  // browser's own history may still hold the link it was opened with: it
+  // stays usable from there until it is used or its 14 days end (runbook).
   history.replaceState(null, '', location.pathname);
 
   const show = (v) => {
@@ -20,6 +22,7 @@ if (window.top === window.self) {
     if (!v.what) return;
     for (const k of ['what', 'reason', 'note', 'who', 'text']) $(k).textContent = v[k];
     $('photo').hidden = !v.photo;
+    $('edited').hidden = !v.edited;
     if (v.photo) $('photo').src = v.photo;
     $('confirm').textContent = v.button;
     $('confirm').classList.toggle('danger', v.danger);
