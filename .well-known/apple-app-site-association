@@ -2,12 +2,18 @@
   "applinks": {
     "details": [
       {
-        "appIDs": ["9872M3U5GA.com.carpmateapp.app"],
+        "appIDs": [
+          "9872M3U5GA.com.carpmateapp.app"
+        ],
         "components": [
           {
             "/": "/auth/",
             "#": "*token_hash=*",
             "comment": "The buttons in Carp Mate's account emails. Anything else on this site stays in the browser."
+          },
+          {
+            "/": "/m/*",
+            "comment": "Mate invites (Carp Mate 1.2 and later)."
           }
         ]
       }
